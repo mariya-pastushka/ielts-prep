@@ -7,6 +7,12 @@ button, textarea { font: inherit; }
 button { color: inherit; }
 #root { min-height: 100vh; }
 .course-page { min-height: 100vh; background: #fbfcff; }
+.boards-link { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 24px; padding: 12px 22px; border: 1px solid #cdbce1; border-radius: 14px; background: #efe6f7; color: #684a88; font: 800 .95rem 'Manrope', sans-serif; text-decoration: none; }
+.boards-link:hover { background: #e6d8f2; }
+.boards-link:focus-visible { outline: 3px solid #a486c3; outline-offset: 4px; }
+.lesson-top-links { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; margin-bottom: 36px; }
+.lesson-top-links .back-link { margin-bottom: 0; }
+.lesson-top-links .boards-link { margin-top: 0; }
 
 .course-hero { position: relative; min-height: 540px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 80px 24px 70px; text-align: center; background: linear-gradient(180deg, #fff 0%, #fff9fb 100%); }
 .course-hero::after { content: ''; position: absolute; inset: auto 0 0; height: 100px; background: linear-gradient(180deg, transparent, #fbfcff); }

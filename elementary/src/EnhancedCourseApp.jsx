@@ -10,6 +10,10 @@ const tabs = [
   ['writing', 'Writing', '8–10 мин'],
 ]
 
+function BoardsLink() {
+  return <a className="boards-link" href={`${import.meta.env.BASE_URL}boards/index.html`}>Уроки на досках</a>
+}
+
 const shuffle = (items) => [...items].sort(() => Math.random() - 0.5)
 
 function Vocabulary({ lesson }) {
@@ -251,7 +255,7 @@ function LessonPage({ lesson, onBack }) {
   return (
     <main className={`course-page lesson-theme theme-${lesson.id}`}>
       <header className="lesson-hero">
-        <button className="back-link" onClick={onBack}>← Все уроки</button>
+        <div className="lesson-top-links"><button className="back-link" onClick={onBack}>← Все уроки</button><BoardsLink /></div>
         <div className="lesson-kicker">Elementary · Урок {lesson.id} из 8 · 35–45 минут</div>
         <h1>{lesson.title}</h1><p>{lesson.result}</p>
         <div className="lesson-progress"><div><span style={{ width: `${completed.length / tabs.length * 100}%` }} /></div><strong>{completed.length} / {tabs.length} разделов</strong></div>
@@ -286,6 +290,7 @@ export default function EnhancedCourseApp() {
         <h1>Elementary</h1>
         <p>Полноценные уроки английского с теорией, тренажёрами и практикой всех навыков.</p>
         <div className="course-facts"><span>8 уроков</span><span>35–45 минут каждый</span><span>Elementary → Pre-Intermediate</span></div>
+        <BoardsLink />
       </header>
       <section className="lessons-section">
         <div className="list-heading"><div><span>Программа курса</span><h2>Выберите урок</h2></div><p>В каждом уроке: слова, грамматика, чтение, устная практика, письмо и автоматические тесты.</p></div>

@@ -1,0 +1,10 @@
+import {cp, mkdir, readFile, writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+const source = new URL('../../autumn-lesson-studio/dist/', import.meta.url);
+const target = new URL('../public/boards/', import.meta.url);
+await mkdir(target, {recursive: true});
+await cp(source, target, {recursive: true});
+const index = new URL('index.html', target);
+const html = await readFile(index, 'utf8');
+await writeFile(index, html.replace('<body>', '<body><a href="../index.html" style="display:block;padding:12px 24px;background:#f2eaf8;color:#654780;font:600 14px Arial,sans-serif;text-decoration:none">Elementary · Все уроки</a>'));
+console.log(`Prepared board lessons in ${fileURLToPath(target)}`);

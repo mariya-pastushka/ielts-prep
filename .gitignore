@@ -1,3 +1,7 @@
 node_modules/
 /elementary/dist/
 .DS_Store
+
+.mnu-tools/
+/elementary/public/boards/
+*.tar.gz
