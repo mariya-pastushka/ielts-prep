@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f1e9">
+  <title>Sunday Studio — тематические уроки английского</title>
+  <meta name="description" content="Уроки с настроением. Halloween, Pre-Intermediate: чтение, лексика, видео, speaking и writing на интерактивной доске.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fashion.css">
+  <script src="fashion.js" defer></script>
+  <link rel="stylesheet" href="trips.css">
+  <script src="trips.js" defer></script>
+  <link rel="stylesheet" href="toefl.css">
+  <script src="toefl.js" defer></script>
+  <link rel="stylesheet" href="event.css">
+  <script src="event.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main id="library">
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Sunday Studio, главная"><span class="brand-mark">s.</span><span>sunday<span class="brand-studio">STUDIO</span></span></a>
+    <nav aria-label="Главное меню"><a class="current" href="#lessons">Уроки</a><button class="text-button" id="about-button">О студии <span>↗</span></button></nav>
+    <span class="header-note">a little English, a little magic <span>✳</span></span>
+  </header>
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span class="tiny-star">✳</span> ENGLISH WITH A FEELING</div><h1>Уроки, в которых<br>хочется <em>остаться.</em></h1><p>Живой английский, красивые истории и немного<br class="desktop"> вдохновения. Выбирай тему — погружайся в атмосферу.</p><a href="#lessons" class="primary">Найти свой урок <span>↘</span></a><div class="hero-footnote"><span class="hand-arrow">⤷</span> учиться тоже может быть красиво</div></div>
+    <div class="hero-collage" aria-label="Осенняя коллекция">
+      <div class="collage-label">THE AUTUMN EDIT / VOL. 01</div>
+      <figure class="polaroid hero-pumpkin"><span class="tape"></span><img src="https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?auto=format&fit=crop&w=850&q=80" alt="Светящиеся тыквы в уютном осеннем сумраке" width="360" height="360"><figcaption>some things are simply magical.</figcaption></figure>
+      <figure class="polaroid hero-coffee"><img src="https://images.pexels.com/photos/14257869/pexels-photo-14257869.jpeg?auto=compress&cs=tinysrgb&w=450" alt="Кофе, книга и осенние листья" width="200" height="240"><figcaption>slow mornings ☕</figcaption></figure>
+      <span class="collage-script">a season to<br>fall in love with</span><span class="outlined-star" aria-hidden="true">✧</span>
+      <span class="season-seal">COZY SEASON<br><b>autumn</b><br>IS HERE</span>
+    </div>
+  </section>
+  <div class="ribbon"><span>REAL STORIES</span><i>✳</i><span>GOOD CONVERSATIONS</span><i>✳</i><span>A LITTLE CURIOSITY</span><i>✳</i><span>ENGLISH, YOUR WAY</span><i>✳</i><span>REAL STORIES</span></div>
+  <section class="lessons-section" id="lessons">
+    <div class="section-top"><div><div class="eyebrow">YOUR NEXT LITTLE ADVENTURE</div><h2>Библиотека <em>настроений</em><span class="count">01</span></h2></div><p>Одна тема. Целый мир для разговора.</p></div>
+    <div class="filter-row"><div class="filters" role="group" aria-label="Уровень английского"><button class="filter active" data-level="all" aria-pressed="true">Все уровни <span>1</span></button><button class="filter" data-level="a1" aria-pressed="false">Elementary</button><button class="filter" data-level="a2" aria-pressed="false">Pre-Intermediate</button><button class="filter" data-level="b1" aria-pressed="false">Intermediate</button><button class="filter" data-level="b2" aria-pressed="false">Upper-Intermediate</button><button class="filter" data-level="c1" aria-pressed="false">Advanced</button></div><span class="results-count" id="result-count">1 урок</span></div>
+    <article class="lesson-card" id="halloween-card">
+      <div class="lesson-cover"><img src="https://images.unsplash.com/photo-1477516561410-f0b5dd8319e4?auto=format&fit=crop&w=1000&q=85" alt="Настоящие хэллоуинские тыквы" width="600" height="440"><span class="cover-label">THE AUTUMN EDIT</span><div class="cover-title">a little spooky,<br><em>a lot of cozy.</em></div><span class="cover-stamp">31<br><small>OCTOBER</small></span></div>
+      <div class="lesson-info"><div class="lesson-tags"><span class="tag olive">A2+ · PRE-INTERMEDIATE</span><span class="tag outline">SEASONAL</span></div><div class="handwriting">sweater weather & spooky stories</div><h3>Halloween<br>& autumn things</h3><p>Хруст листьев, странные истории и планы на самый уютный вечер. Говорим об осени — с лёгкой мурашкой.</p><div class="skill-chips"><span>Reading</span><span>Vocabulary</span><span>Listening</span><span>Speaking</span><span>Writing</span></div><div class="lesson-bottom"><span class="duration">◷ &nbsp;60–75 минут · 8 зон</span><button class="open-lesson" id="open-lesson">Открыть доску <span>↗</span></button></div></div>
+    </article>
+    <article class="lesson-card fashion-card" id="fashion-card">
+      <div class="lesson-cover"><img src="https://images.pexels.com/photos/6068956/pexels-photo-6068956.jpeg?auto=compress&cs=tinysrgb&w=1050" alt="Покупательница в винтажном магазине одежды"><span class="cover-label">SUNDAY STUDIO / STYLE FILES</span><div class="cover-title">The clothes<br><em>we pass on.</em></div><span class="cover-stamp">05<br><small>LESSONS</small></span></div>
+      <div class="lesson-info"><div class="lesson-tags"><span class="tag olive">A2+ · PRE-INTERMEDIATE</span><span class="tag outline">IELTS FOUNDATION</span></div><div class="handwriting">different generations, shared wardrobes</div><h3>Fashion across<br>generations</h3><p>От семейной куртки до новой жизни винтажа. Пять уроков: настоящие времена, разговор о стиле и первая практика в формате IELTS.</p><div class="skill-chips"><span>Grammar</span><span>Reading</span><span>Listening</span><span>Speaking</span><span>Writing</span></div><div class="lesson-bottom"><span class="duration">5 занятий · 45–60 мин каждое</span><a class="open-lesson" id="open-fashion" href="#1-lesson-syllabus-preintermediate">Открыть доску <span>↗</span></a></div></div>
+    </article>
+    <article class="lesson-card trip-card"><div class="lesson-cover"><img src="https://images.pexels.com/photos/14888478/pexels-photo-14888478.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Горы за окном поезда"><span class="cover-label">THE WEEKEND JOURNAL</span><div class="cover-title">Little trips,<br><em>lasting stories.</em></div></div><div class="lesson-info"><div class="lesson-tags"><span class="tag olive">A2 · PRE-INTERMEDIATE</span><span class="tag outline">IELTS FOUNDATION</span></div><div class="handwriting">a weekend worth telling</div><h3>Выходные<br>и впечатления</h3><p>Уроки 6–7. Расскажи историю в Past Simple, расспроси собеседника о поездке и передай три детали его рассказа.</p><div class="skill-chips"><span>Grammar lecture</span><span>Reading</span><span>BBC Listening</span><span>Speaking</span><span>Writing</span></div><div class="lesson-bottom"><span class="duration">2 занятия · 60–75 мин каждое</span><a id="open-trip" class="open-lesson" href="#3-weekends-and-travel-preintermediate">Открыть доску</a></div></div></article>
+    <article class="lesson-card tf-card" data-level="b1"><div class="lesson-cover"><img src="https://images.pexels.com/photos/31039055/pexels-photo-31039055.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Зелёный университетский двор с фонтаном"><span class="cover-label">TOEFL iBT 2026</span><div class="cover-title">The quiet<br><em>campus.</em></div></div><div class="lesson-info"><div class="lesson-tags"><span class="tag olive">B1 · SCAFFOLDED PRACTICE</span><span class="tag outline">TOEFL iBT</span></div><div class="handwriting">small spaces, different needs</div><h3>The quiet<br>campus</h3><p>Академический английский через жизнь кампуса. Reading, аудиотесты Listening и Speaking с записью ответов. Объяснения открываются после сдачи.</p><div class="skill-chips"><span>Reading</span><span>Listening</span><span>Listen & Repeat</span><span>Interview</span></div><div class="lesson-bottom"><span class="duration">11 зон · практика TOEFL 2026</span><a class="open-lesson" id="open-toefl" href="#4-toefl-quiet-campus">Открыть доску</a></div></div></article>
+    <article class="lesson-card event-card" data-level="a2"><div class="lesson-cover"><img loading="lazy" src="https://images.pexels.com/photos/14888478/pexels-photo-14888478.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Дорога за окном поезда"><span class="cover-label">THE EVERYDAY STORIES EDIT</span><div class="cover-title">An unexpected<br><em>little moment.</em></div></div><div class="lesson-info"><div class="lesson-tags"><span class="tag olive">A2 · PRE-INTERMEDIATE</span><span class="tag outline">IELTS FOUNDATION</span></div><div class="handwriting">ordinary day, unexpected story</div><h3>Неожиданное<br>событие</h3><p>Урок 8. Past Continuous и Past Simple с when / while: от подробной грамматики до истории по фото. Два Listening, транскрипция и все четыре навыка IELTS.</p><div class="skill-chips"><span>26 expressions</span><span>Grammar</span><span>Reading</span><span>Listening × 2</span><span>Speaking</span><span>Writing</span></div><div class="lesson-bottom"><span class="duration">16 зон · 2 занятия + Writing</span><a class="open-lesson" id="open-event" href="#5-an-unexpected-event-preintermediate">Открыть доску</a></div></div></article>
+    <div class="empty-state" id="empty-state" hidden><span>ещё немного терпения…</span><h3>Здесь начинается новая история</h3><p>Уроков этого уровня пока нет. Загляни в темы Pre-Intermediate и Intermediate.</p><button class="primary" id="show-all">Показать все уроки ↗</button></div>
+    <div class="library-note"><span class="note-star">✳</span><p>Не просто материалы — <strong>место для твоих идей.</strong><br>В каждом уроке есть свободная доска: добавляй, пробуй, обсуждай.</p><span class="handwriting">make it yours ⤴</span></div>
+  </section>
+  <footer><a class="footer-brand" href="#">sunday studio.</a><span>Made for curious minds & cozy lessons.</span><button class="text-button" id="sources-button">Фото и источники ↗</button></footer>
+</main>
+
+<section id="board-app" hidden aria-label="Интерактивная доска урока">
+  <header class="board-header"><button id="back-library" class="back-button" aria-label="Вернуться к урокам">← <span>Уроки</span></button><div class="board-title"><strong>Halloween & autumn things</strong><span>A2+ · Pre-Intermediate <i>·</i> 60–75 min</span></div><div class="session-badge"><span></span> Временная сессия</div><button class="icon-button" id="board-help" title="Как пользоваться доской" aria-label="Как пользоваться доской">?</button><button class="icon-button" id="fullscreen" title="На весь экран" aria-label="На весь экран">⛶</button></header>
+  <div class="board-nav-row"><nav class="board-nav" aria-label="Зоны урока"><button data-go="welcome" class="selected">00 · Start here</button><button data-go="warmup">01 · Warm-up</button><button data-go="vocab">02 · Vocabulary</button><button data-go="reading">03 · Reading</button><button data-go="practice">04 · Practice</button><button data-go="listening">05 · Listening</button><button data-go="speaking">06 · Speaking</button><button data-go="writing">07 · Writing</button></nav><button id="fashion-switch" type="button" hidden>Practice ↓</button></div>
+  <div id="viewport" tabindex="0" aria-label="Свободная доска. Колесо и стрелки перемещают доску, Ctrl и колесо меняют масштаб.">
+    <div id="world"><svg id="connections" width="3400" height="2400" aria-hidden="true"><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3" fill="none" stroke="#af9a83" stroke-width="1.5"/></marker></defs><path d="M750 470 C790 470 790 470 835 470 M1550 470 L1635 470 M2350 470 L2435 470 M2800 1000 C2800 1070 480 1020 480 1135 M750 1530 L835 1530 M1550 1530 L1635 1530 M2350 1530 L2435 1530" fill="none" stroke="#af9a83" stroke-width="2" stroke-dasharray="7 8" marker-end="url(#arrow)"/></svg><svg id="ink-layer" width="3400" height="2400" aria-label="Рисунки"></svg><div id="lesson-elements"></div><div id="user-elements"></div></div>
+    <div class="canvas-hint" id="canvas-hint">Колесо ↕ <span>·</span> Shift + колесо ↔ <span>·</span> Ctrl + колесо — масштаб</div>
+  </div>
+  <aside class="board-toolbar" aria-label="Инструменты доски"><button class="tool active" data-tool="hand" title="Перемещение (H)" aria-label="Перемещение">✥</button><span class="tool-divider"></span><button class="tool" id="add-note" title="Добавить стикер (N)" aria-label="Добавить стикер"><svg viewBox="0 0 24 24"><path d="M5 3h14v12l-6 6H5z M13 21v-6h6"/></svg></button><button class="tool" id="add-text" title="Добавить текст (T)" aria-label="Добавить текст">T</button><button class="tool" id="add-image" title="Изображение по ссылке" aria-label="Добавить изображение по ссылке"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 5 5 3-3 4 4"/></svg></button><button class="tool" data-tool="pen" title="Рисовать (P)" aria-label="Рисовать"><svg viewBox="0 0 24 24"><path d="m4 16 11-11 4 4L8 20H4z M13 7l4 4"/></svg></button><label class="pen-color" title="Цвет рисунка"><input type="color" id="pen-color" value="#833a35" aria-label="Цвет рисунка"></label><span class="tool-divider"></span><button class="tool" id="undo" title="Отменить последнее добавление" aria-label="Отменить последнее добавление">↶</button><button class="tool" id="reset" title="Начать заново" aria-label="Начать заново">↺</button></aside>
+  <div class="zoom-controls"><button id="zoom-out" aria-label="Уменьшить">−</button><button id="zoom-label" title="Вернуть масштаб 100%">100%</button><button id="zoom-in" aria-label="Увеличить">+</button><span></span><button id="fit-board" title="Вся доска" aria-label="Показать всю доску">⊞</button></div>
+  <button class="minimap" id="minimap" aria-label="Показать всю доску"><span class="mini-frame"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><small>Карта урока</small></button>
+  <div class="session-footnote">Изменения исчезнут после обновления <span>✧</span></div>
+</section>
+<dialog id="modal"><button id="close-modal" class="modal-close" aria-label="Закрыть">×</button><div id="modal-content"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

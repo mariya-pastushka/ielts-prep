@@ -1,0 +1,44 @@
+{
+  "bus-stop": [
+    {
+      "voice": 0,
+      "text": "Hi, Leo. You look surprised. What happened on your way here?"
+    },
+    {
+      "voice": 1,
+      "text": "Well, I was waiting for the number sixteen bus outside the library. It was about half past five, and it was raining. I was holding my phone and checking the bus times."
+    },
+    {
+      "voice": 0,
+      "text": "Were you standing in the road?"
+    },
+    {
+      "voice": 1,
+      "text": "No, I was standing on the pavement, under the bus shelter. A woman was crossing the road, and a cyclist was coming towards the stop. Suddenly, I heard a loud noise behind me. I turned round and dropped my phone."
+    },
+    {
+      "voice": 0,
+      "text": "Oh no! Did the cyclist hit someone?"
+    },
+    {
+      "voice": 1,
+      "text": "No, nobody was hurt. The noise came from a delivery van. The driver was closing its back door. The cyclist stopped, picked up my phone and gave it back to me. The screen was broken, but the phone still worked."
+    },
+    {
+      "voice": 0,
+      "text": "Did you catch your bus?"
+    },
+    {
+      "voice": 1,
+      "text": "Not the first one. While I was checking my phone, the number sixteen arrived and left. I caught the next bus ten minutes later. The cyclist offered to wait with me, but I said I was fine."
+    },
+    {
+      "voice": 0,
+      "text": "How did you feel in the end?"
+    },
+    {
+      "voice": 1,
+      "text": "Embarrassed at first, and then relieved. I usually keep my phone in my pocket at that stop now. A tiny noise changed my whole journey!"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+node_modules/
+/elementary/dist/
+.DS_Store
