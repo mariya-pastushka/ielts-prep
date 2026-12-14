@@ -1,0 +1,79 @@
+.apple-card {
+  margin-top: 22px;
+  background: #f1f3e7;
+}
+
+.apple-card .lesson-cover { background: #22382b; }
+.apple-card .lesson-cover img { filter: brightness(.76); }
+.apple-card .cover-title { text-shadow: 0 2px 18px #18271bbb; }
+.apple-card .cover-title em { color: #e2ebc2; }
+
+.apple-frame {
+  --accent: #2b503a;
+  --tint: #e5ecd8;
+  background: #faf9f1;
+  color: #26382e;
+}
+
+.apple-frame h2 em { color: #456e48; }
+.apple-frame h3 { color: var(--accent); margin: 16px 0 6px; font-size: 25px; }
+.apple-frame p, .apple-frame li { font-size: 15px; line-height: 1.58; }
+.apple-frame ul { padding-inline-start: 23px; margin: 6px 0 13px; }
+.apple-frame .apple-kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.apple-start { background: #223b2d; color: #fffdf0; }
+.apple-start .frame-handle { background: #304c39; color: #ebf0d7; }
+.apple-start :is(.apple-kicker, h3, h2, h2 em) { color: #eef2d8; }
+.apple-start h2 { font-size: 58px; margin-bottom: 18px; }
+.apple-hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 2.25; object-fit: cover; border-radius: 6px; }
+.apple-route, .apple-timers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.apple-route .small-btn { background: #f0f3dd; color: #203b2a; }
+.apple-frame button, .apple-frame input, .apple-frame textarea { accent-color: #2b503a; }
+.apple-frame .apple-button { background: var(--accent); border-color: var(--accent); color: #fffdf3; }
+
+.apple-callout, .apple-passage { background: #edf0e2; border: 1px solid #dce4d3; border-radius: 6px; margin: 14px 0; padding: 13px 16px; }
+.apple-start .apple-callout { background: #304c39; border-color: #506b52; }
+.apple-callout h3 { margin: 0 0 6px; }
+.apple-callout p, .apple-passage p { margin: 0; }
+.apple-passage p + p { margin-top: 12px; }
+.apple-passage p > b { display: inline-block; margin-right: 6px; color: var(--accent); }
+.apple-quiz .question { margin-top: 8px; }
+.apple-quiz .choices { display: grid; }
+.apple-quiz .choices.apple-tfng { display: flex; }
+.apple-quiz .choices label { font-size: 14px; }
+.apple-quiz .quiz-score { color: var(--accent); font-weight: 800; }
+.apple-quiz input[type=text] { width: min(100%, 225px); padding: 9px; background: #fffdf5; border: 1px solid #92a38d; border-radius: 4px; }
+.apple-frame .apple-audio { display: block; width: 100%; margin: 16px 0 4px; }
+.apple-audio-link, .apple-source a { color: var(--accent); text-decoration: underline; }
+.apple-audio-link { display: inline-block; font-size: 13px; margin-bottom: 13px; }
+.apple-time { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 800; }
+.apple-timer-status { color: var(--accent); }
+
+.apple-table { width: 100%; margin: 14px 0 5px; border-collapse: collapse; background: #fffdf5; font-variant-numeric: tabular-nums; }
+.apple-table caption { padding: 8px 0; text-align: left; font-weight: 800; color: var(--accent); }
+.apple-table :is(th, td) { padding: 9px 10px; border: 1px solid #d4dfcd; text-align: right; }
+.apple-table :is(thead th, tbody th) { background: #edf0e2; }
+.apple-table th:first-child { text-align: left; }
+.apple-frame .apple-source { margin: 0 0 14px; font-size: 12px; }
+.apple-draft-label { display: block; font-weight: 800; margin-bottom: 6px; }
+.apple-frame .apple-draft { height: 188px; }
+.apple-frame .apple-exit { margin: 14px 0 0; }
+
+@media (max-width: 760px) {
+  .apple-frame { width: min(620px, calc(100vw - 66px)); padding: 16px; }
+  .apple-frame .frame-handle { margin: -16px -16px 13px; }
+  .apple-frame h2, .apple-start h2 { font-size: clamp(31px, 8.5vw, 46px); }
+  .apple-frame h3 { font-size: 22px; }
+  .apple-hero-photo { aspect-ratio: 2; }
+  .apple-callout, .apple-passage { padding: 11px; }
+  .apple-quiz .choices.apple-tfng { display: grid; grid-template-columns: 1fr 1fr; }
+  .apple-quiz .choices.apple-tfng label:last-child { grid-column: 1 / -1; }
+  .apple-table :is(th, td) { padding: 7px 5px; }
+}

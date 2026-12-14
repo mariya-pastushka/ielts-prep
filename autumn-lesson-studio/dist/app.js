@@ -74,7 +74,8 @@ const modules={
   [tripSlug]:{zones:tripZones,focus:'trip-start',title:'Little trips, lasting stories',meta:'A2 · Past Simple · Lessons 6–7',nav:tripNav,opener:'#open-trip'},
   [toeflSlug]:{zones:toeflZones,focus:'toefl-0',title:'The quiet campus',meta:'TOEFL iBT 2026 · Reading · Listening · Speaking',nav:toeflNav,opener:'#open-toefl'},
   [eventSlug]:{zones:eventZones,focus:'event-0',title:'An unexpected little moment',meta:'A2 · IELTS Foundation · Lesson 8',nav:eventNav,opener:'#open-event'},
-  [childhoodSlug]:{zones:childhoodZones,focus:'childhood-0',title:'Back then, these days',meta:'A2+ / B1 · IELTS Foundation · Lesson 9',nav:childhoodNav,opener:'#open-childhood'}
+  [childhoodSlug]:{zones:childhoodZones,focus:'childhood-0',title:'Back then, these days',meta:'A2+ / B1 · IELTS Foundation · Lesson 9',nav:childhoodNav,opener:'#open-childhood'},
+  [appleSlug]:{zones:appleZones,focus:'apple-start',title:'The economics of Apple',meta:'Intermediate · IELTS 7.0 target · 30 min',nav:appleNav,opener:'#open-apple'}
 };
 for(const board of Object.values(modules)){
   board.content=makeGroup(lessonRoot);board.notes=makeGroup($('#user-elements'));board.ink=makeGroup($('#ink-layer'),'g');board.history=[];
@@ -88,6 +89,7 @@ const eventMedia=setupFashion(modules[eventSlug].content);
 const eventExtra=setupEvent(modules[eventSlug].content);
 const childhoodMedia=setupFashion(modules[childhoodSlug].content);
 const childhoodExtra=setupChildhood(modules[childhoodSlug].content);
+const appleBoard=setupAppleBoard(modules[appleSlug].content);
 $('#reading-quiz').innerHTML=quizHTML('reading');$('#listening-quiz').innerHTML=quizHTML('listening');
 const halloweenVideo=$('#load-video').cloneNode(true);
 const viewport=$('#viewport'),world=$('#world'),app=$('#board-app');
@@ -129,7 +131,7 @@ function goTo(id){const zone=$('#zone-'+id,state.board?.content||lessonRoot);if(
 function fitBoard(){const rects=cardRects(visibleCards());if(!rects.length)return;measureCanvas();const b=bounds(rects),margin=canvasWidth<=760?68:135;state.s=Math.max(.035,Math.min((canvasWidth-margin)/b.width,(canvasHeight-94)/b.height));state.x=(canvasWidth-b.width*state.s)/2-b.x*state.s;state.y=(canvasHeight-b.height*state.s)/2-b.y*state.s;selectZone(null);updateMap();paint();}
 function setTool(tool){state.tool=tool;$$('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));viewport.classList.toggle('pen',tool==='pen');}
 const halloweenNav=modules.halloween.zones.map(z=>z.id),fashionNav=['fashion-welcome',...fashionLessons.map((_,i)=>`fashion-${i+1}`)];
-function stopVideos(){if($('#video-wrap iframe'))$('#video-wrap').replaceChildren(halloweenVideo.cloneNode(true));fashionMedia.stopVideo();tripMedia.stopVideo();toeflMedia.stop();toeflVideo.stopVideo();eventMedia.stopVideo();eventExtra.stop();childhoodMedia.stopVideo();childhoodExtra.stop();}
+function stopVideos(){if($('#video-wrap iframe'))$('#video-wrap').replaceChildren(halloweenVideo.cloneNode(true));fashionMedia.stopVideo();tripMedia.stopVideo();toeflMedia.stop();toeflVideo.stopVideo();eventMedia.stopVideo();eventExtra.stop();childhoodMedia.stopVideo();childhoodExtra.stop();appleBoard.stop();}
 function openBoard(id){
   const board=modules[id];if(!board||state.active&&state.board===board)return;
   if(state.active)stopVideos();state.active=true;state.board=board;state.history=board.history;
@@ -144,6 +146,18 @@ function closeBoard(){state.active=false;stopVideos();app.hidden=true;$('#librar
 function syncRoute(){const id=location.hash.slice(1);if(Object.hasOwn(modules,id))openBoard(id);else if(state.active)closeBoard();}
 $('#open-lesson').onclick=()=>{location.hash='halloween';};$('#back-library').onclick=()=>{location.hash='lessons';};
 window.addEventListener('hashchange',syncRoute);
+appleCompact.addEventListener('change', ({matches}) => {
+  for (const zone of appleZones.slice(3)) {
+    const card = $(`#zone-${zone.id}`);
+    const top = appleSecondRow(matches);
+    if (card.style.top === `${zone.y}px`) card.style.top = `${top}px`;
+    zone.y = top;
+  }
+  if (state.active && state.board === modules[appleSlug]) {
+    if (state.zone) goTo(state.zone);
+    else fitBoard();
+  }
+});
 boardNav.addEventListener('click',e=>{const button=e.target.closest('[data-go]');if(button)goTo(button.dataset.go);});
 fashionSwitch.addEventListener('click',()=>goTo(fashionSwitch.dataset.jump));
 lessonRoot.addEventListener('click',e=>{const button=e.target.closest('[data-jump]');if(button)goTo(button.dataset.jump);});
@@ -194,7 +208,7 @@ $('#close-modal').onclick=()=>$('#modal').close();$('#modal').addEventListener('
 $('#add-image').onclick=()=>{modal('<div class="handwriting">a picture tells a story</div><h2>Добавить фото</h2><p>Вставь прямую HTTPS-ссылку на изображение со стока. Фото загрузится по ссылке и останется только в текущей сессии.</p><form id="image-form"><label for="image-url">Ссылка на изображение</label><input type="url" id="image-url" placeholder="https://images.unsplash.com/…" required><p id="image-error" role="alert"></p><button class="primary" type="submit">На доску ↗</button></form>');$('#image-form').onsubmit=e=>{e.preventDefault();let u;try{u=new URL($('#image-url').value);}catch{}if(!u||u.protocol!=='https:'){$('#image-error').textContent='Нужна ссылка, начинающаяся с https://';return;}addElement('photo',u.href);$('#modal').close();};};
 function resetSession(){const board=state.board;state.history.length=0;board.notes.replaceChildren();board.ink.replaceChildren();
   if(board===modules.halloween){$$('.quiz',board.content).forEach(f=>f.reset());$$('textarea',board.content).forEach(t=>t.value='');$$('.cloze select',board.content).forEach(s=>{s.selectedIndex=0;s.style.borderBottomColor='';});$$('.checklist input',board.content).forEach(i=>i.checked=false);$$('details',board.content).forEach(d=>d.open=false);$('#cloze-feedback').textContent='';$('#word-count').textContent='0 words';$('#word-count').style.color='';clearInterval(timerInterval);timerInterval=null;seconds=60;updateTimer();promptIndex=0;updatePrompt();$('#video-wrap').replaceChildren(halloweenVideo.cloneNode(true));}else if(board===modules[fashionSlug])fashionMedia.reset();
-  if(board===modules[tripSlug])tripMedia.reset();if(board===modules[toeflSlug]){toeflMedia.reset();toeflVideo.stopVideo();}if(board===modules[eventSlug]){eventMedia.reset();eventExtra.reset();}if(board===modules[childhoodSlug]){childhoodMedia.reset();childhoodExtra.reset();}board.zones.forEach(z=>{const el=$('#zone-'+z.id);el.style.left=z.x+'px';el.style.top=z.y+'px';});setTool('hand');goTo(board.focus);toast('Доска очищена.');}
+  if(board===modules[tripSlug])tripMedia.reset();if(board===modules[toeflSlug]){toeflMedia.reset();toeflVideo.stopVideo();}if(board===modules[eventSlug]){eventMedia.reset();eventExtra.reset();}if(board===modules[childhoodSlug]){childhoodMedia.reset();childhoodExtra.reset();}if(board===modules[appleSlug])appleBoard.reset();board.zones.forEach(z=>{const el=$('#zone-'+z.id);el.style.left=z.x+'px';el.style.top=z.y+'px';});setTool('hand');goTo(board.focus);toast('Доска очищена.');}
 $('#reset').onclick=()=>{modal('<div class="handwriting">a fresh little start</div><h2>Начать заново?</h2><p>Текущие заметки, рисунки и ответы исчезнут. Исходный урок вернётся в начальное состояние.</p><div class="dialog-buttons"><button class="primary" id="confirm-reset">Очистить сессию ↻</button><button class="small-btn" id="cancel-reset">Продолжить урок</button></div>');$('#confirm-reset').onclick=()=>{$('#modal').close();resetSession();};$('#cancel-reset').onclick=()=>$('#modal').close();};
 function showHelp(){modal('<div class="handwriting">make yourself at home</div><h2>Твоя свободная доска</h2><p>Исследуй урок в любом направлении. Меню сверху и мини-карта помогают быстро перейти в нужную зону.</p><div class="help-grid"><span>Двигаться</span><span>Колесо — вверх и вниз, <kbd>Shift</kbd> + колесо — влево и вправо. На тачпаде — двумя пальцами. За фон или свободную часть карточки можно тянуть рукой.</span><span>Масштаб</span><span><kbd>Ctrl</kbd> + колесо, щипок двумя пальцами или кнопки <kbd>−</kbd> <kbd>+</kbd>.</span><span>Карточки</span><span>Перетаскивай за верхнюю полоску с номером. Чтобы выделить текст мышью, удерживай <kbd>Alt</kbd>.</span><span>Добавить</span><span><kbd>N</kbd> — стикер · <kbd>T</kbd> — текст · кнопка фото — картинка по ссылке.</span><span>Рисовать</span><span><kbd>P</kbd> — карандаш · <kbd>H</kbd> — рука. Цвет — под карандашом.</span><span>Отменить</span><span><kbd>Ctrl Z</kbd> — последнее добавление или перемещение.</span><span>Клавиатура</span><span>Стрелки — движение · <kbd>0</kbd> — вся доска · <kbd>Esc</kbd> — рука.</span></div><p><b>Всё временно:</b> заметки, ответы, рисунки и перемещения хранятся только до обновления страницы. Можно вернуться в каталог и продолжить урок в этой же вкладке.</p>');}
 $('#board-help').onclick=showHelp;
