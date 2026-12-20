@@ -1,0 +1,28 @@
+.story-card { margin-top: 22px; background: #ecf1f5; }
+.story-card .lesson-cover { background: #253e50; }
+.story-card .lesson-cover img { filter: brightness(.62); object-position: center 55%; }
+.story-card .handwriting { color: #476986; }
+#board-app.story-board { background: #e5ebf0; }
+.story-board .board-header, .story-board .board-nav, .story-board .board-nav-row { background: #f5f8fa; }
+.story-board .canvas-grid { background-image: radial-gradient(#667e954c .85px, transparent .85px); }
+.story-frame { --accent: #284b63; --tint: #e0ebf1; background: #fcfdff; color: #263a49; }
+.story-frame h2 em { color: #57758a; }
+.story-frame .event-note, .story-frame .event-brief, .story-frame .event-cue, .story-frame .event-linkbox { background: #eaf1f6; }
+.story-frame .look-photo figcaption { background: #eef3f7; color: #3d5d73; }
+.story-frame .story-photo img { height: 300px; object-position: center 55%; filter: none; }
+.story-frame .event-reading, .story-frame .grammar-rule { border-left-color: #9fb6c7; }
+.story-frame .ch-audio, .story-frame .ch-model, .story-frame .ch-evidence { background: #edf3f7; border-color: #b7c9d8; }
+.story-frame .ch-speed input { accent-color: #355e79; }
+.story-frame .ch-transcript { border-color: #b7c9d8; }
+.story-frame .ch-video .video-placeholder { background: linear-gradient(135deg, #233d4f, #607f94); }
+.story-cover { background: #213d50; color: #f4f8fb; --accent: #e5eff6; --tint: #35556c; }
+.story-cover h2, .story-cover h2 em, .story-cover .lead, .story-cover .event-source, .story-cover .event-source a { color: #f0f6fb; }
+.story-cover .event-brief, .story-cover .fashion-index button { background: #35556c; color: #fff; }
+.story-cover .fashion-index { margin-block: 24px; }
+.story-cover .fashion-index button { font-size: 15px; }
+.story-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 22px; }
+.story-steps p { margin: 0; padding: 15px; border-radius: 8px; background: #eaf1f6; }
+@media (max-width: 760px) {
+  .story-frame .story-photo img { height: 205px; }
+  .story-steps { grid-template-columns: 1fr; }
+}
